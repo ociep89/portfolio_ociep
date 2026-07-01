@@ -12,7 +12,15 @@ const Hero = () => {
 
   return (
     <section id="hero" className="relative h-screen w-full flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,165,116,0.05)_0%,transparent_50%)] pointer-events-none" />
+      {/* Tło jako obraz */}
+      <div className="absolute inset-0">
+        <img 
+          src="/images/hero-bg.png" 
+          alt="" 
+          className="w-full h-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-cozy-bg/50 via-cozy-bg/80 to-cozy-bg" />
+      </div>
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center">
         <p className="hero-animated hero-delay-1 text-cozy-gold text-sm uppercase tracking-[0.2em] font-medium mb-6">Creative Engineer</p>
         <h1 className="hero-animated hero-delay-2 text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] mb-8">

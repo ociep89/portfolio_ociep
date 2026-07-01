@@ -10,16 +10,30 @@ export interface ProjectCardProps {
   github?: string
   live?: string
   icon: LucideIcon
+  image?: string
 }
 
-const ProjectCard = ({ title, description, stats, tech, github, live, icon: Icon }: ProjectCardProps) => {
+const ProjectCard = ({ title, description, stats, tech, github, live, icon: Icon, image }: ProjectCardProps) => {
   return (
     <CustomCard className="group overflow-hidden">
-      {/* Image/Icon placeholder area */}
+      {/* Image area */}
       <div className="relative aspect-video overflow-hidden bg-cozy-bg-tertiary flex items-center justify-center">
-        <Icon className="w-12 h-12 text-cozy-muted transition-transform duration-700 group-hover:scale-105" />
-        {/* Subtelny gradient od dołu żeby wygładzić przejście do contentu */}
-        <div className="absolute inset-0 bg-gradient-to-t from-cozy-bg-secondary to-transparent opacity-40 pointer-events-none" />
+        {image ? (
+          <>
+            <img 
+              src={image} 
+              alt={title}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-cozy-bg-secondary to-transparent opacity-40 pointer-events-none" />
+          </>
+        ) : (
+          <>
+            <Icon className="w-12 h-12 text-cozy-muted transition-transform duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-cozy-bg-secondary to-transparent opacity-40 pointer-events-none" />
+          </>
+        )}
       </div>
 
       {/* Content */}

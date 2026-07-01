@@ -8,13 +8,15 @@ const PROJECTS = [
     title: "GoldDigger v8.1",
     description: "Zaawansowany system tradingowy oparty na uczeniu maszynowym. Analizuje ponad 200 wskaźników technicznych, otwiera pozycje z dokładnością 94%. Pracuje autonomicznie 24/5.",
     stats: [{ value: "+15%", label: "miesięczny zwrot" }, { value: "200+", label: "wskaźniki" }, { value: "99.7%", label: "uptime" }],
-    tech: ["Python", "MQL5", "TensorFlow", "PostgreSQL"], github: "#", live: "#", icon: Bot
+    tech: ["Python", "MQL5", "TensorFlow", "PostgreSQL"], github: "#", live: "#", icon: Bot,
+    image: "/images/project-golddigger.png"
   },
   {
     title: "Trading Dashboard",
     description: "Realtime dashboard do monitorowania strategii tradingowych. WebSocket live data, interaktywne wykresy PnL.",
     stats: [{ value: "<100ms", label: "latency" }, { value: "Realtime", label: "data" }, { value: "Dark UI", label: "design" }],
-    tech: ["React", "TypeScript", "Tailwind", "WebSocket"], github: "#", icon: LayoutDashboard
+    tech: ["React", "TypeScript", "Tailwind", "WebSocket"], github: "#", icon: LayoutDashboard,
+    image: "/images/project-dashboard.png"
   },
   {
     title: "Automation Pipeline",
