@@ -1,13 +1,13 @@
-# Portfolio — Jakub Ociepa
+# Portfolio — Creative Engineer
 
-Creative Engineer & Algo Trader. Łączę design z data science.
+Portfolio personalne dla stanowiska Creative Engineer / Algo Trader.
 
 ## Tech Stack
 - React 19 + TypeScript + Vite
 - Tailwind CSS v4
-- GSAP + ScrollTrigger (animacje)
+- CSS Transitions + IntersectionObserver (animacje)
 
-## Development
+## Instrukcja uruchomienia
 ```bash
 npm install
 npm run dev
@@ -19,4 +19,5 @@ npm run build
 ```
 
 ## Deploy
-Projekt skonfigurowany pod Vercel.
+Projekt gotowy pod Vercel z obsługą routingu SPA (`vercel.json`).
+Link: [https://your-project.vercel.app](https://your-project.vercel.app)
