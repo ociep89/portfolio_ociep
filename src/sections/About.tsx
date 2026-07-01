@@ -2,7 +2,7 @@ import { SectionWrapper } from "@/components/SectionWrapper"
 import { AnimatedSection } from "@/components/AnimatedSection"
 
 const MILESTONES = [
-  { title: "Szkoła Plastyczna", description: "Wykształcenie artystyczne, eye for detail" },
+  { title: "Grafika Komputerowa", description: "Wykształcenie artystyczne, eye for detail" },
   { title: "Freelance Designer", description: "UI/UX, identyfikacja wizualna" },
   { title: "Python & Trading", description: "Wejście w świat algorytmów i rynków" },
   { title: "AI/ML Engineering", description: "Modele predykcyjne, data pipelines" },
