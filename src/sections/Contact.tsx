@@ -2,8 +2,11 @@ import { Mail, Download, Github, Linkedin } from "lucide-react"
 import { SectionWrapper } from "@/components/SectionWrapper"
 import { CustomButton } from "@/components/ui/CustomButton"
 import { AnimatedSection } from "@/components/AnimatedSection"
+import { siteData } from "@/data/siteData"
 
 const Contact = () => {
+  const { email, github, linkedin } = siteData.contact
+
   return (
     <SectionWrapper id="contact">
       <div className="text-center">
@@ -38,12 +41,12 @@ const Contact = () => {
 
         <AnimatedSection delay={4} className="flex justify-center gap-6 mt-16">
           {[
-            { Icon: Github, label: "GitHub Profile", href: "#" },
-            { Icon: Linkedin, label: "LinkedIn Profile", href: "#" },
-            { Icon: Mail, label: "Wyślij Email", href: "mailto:kontakt@example.com" }
+            { Icon: Github, label: "GitHub Profile", href: github },
+            { Icon: Linkedin, label: "LinkedIn Profile", href: linkedin },
+            { Icon: Mail, label: "Wyślij Email", href: `mailto:${email}` }
           ].map(({ Icon, label, href }, i) => (
-            <a 
-              key={i} 
+            <a
+              key={i}
               href={href}
               aria-label={label}
               className="text-cozy-muted hover:text-cozy-gold transition-colors duration-300 rounded p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cozy-gold"
