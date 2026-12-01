@@ -1,6 +1,11 @@
-import { ArrowDown } from "lucide-react"
+import { ArrowDown, Play, Pause } from "lucide-react"
 
-const Hero = () => (
+interface HeroProps {
+  motionEnabled: boolean
+  onToggleMotion: () => void
+}
+
+const Hero = ({ motionEnabled, onToggleMotion }: HeroProps) => (
   <section id="hero" className="opening" aria-labelledby="opening-title">
     <div className="opening-light" aria-hidden="true">
       <img src="/images/hero-bg.png" alt="" fetchPriority="high" width="1024" height="1024" />
@@ -24,6 +29,13 @@ const Hero = () => (
             Zobacz projekty <ArrowDown size={17} aria-hidden="true" />
           </a>
           <a className="site-action site-action--text" href="#contact">Kontakt</a>
+        </div>
+
+        <div className="opening-motion">
+          <button type="button" className="opening-motion-toggle" onClick={onToggleMotion}>
+            {motionEnabled ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+            {motionEnabled ? "Wyłącz animacje" : "Włącz animacje"}
+          </button>
         </div>
       </div>
     </div>

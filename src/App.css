@@ -108,6 +108,26 @@
   align-items: center;
 }
 
+.opening-motion {
+  margin-top: .75rem;
+}
+
+.opening-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  color: #d3c4b5;
+  font-size: .8125rem;
+  text-underline-offset: .25em;
+}
+
+.opening-motion-toggle:hover {
+  color: var(--color-cozy-cream);
+  text-decoration: underline;
+}
+
 .site-action {
   min-height: 3rem;
   display: inline-flex;

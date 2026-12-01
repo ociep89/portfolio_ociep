@@ -355,9 +355,3 @@
     margin-left: .9rem;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .featured-work__screen img {
-    transition: none;
-  }
-}
