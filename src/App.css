@@ -158,10 +158,21 @@
 
 .contact-signature {
   display: block;
+  position: relative;
   width: min(68%, 18rem);
+  aspect-ratio: 1910 / 596;
   height: auto;
   margin-top: .8rem;
   color: #e3b68c;
+}
+
+.contact-signature svg,
+.contact-signature canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .contact-description {
