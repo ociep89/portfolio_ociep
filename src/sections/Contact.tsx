@@ -1,8 +1,9 @@
 import { ArrowUpRight, Copy } from "lucide-react"
 import { useState } from "react"
+import { Signature } from "@/components/Signature"
 import { siteData } from "@/data/siteData"
 
-const Contact = () => {
+const Contact = ({ motionEnabled }: { motionEnabled: boolean }) => {
   const { email, github, linkedin } = siteData.contact
   const [copyStatus, setCopyStatus] = useState("")
 
@@ -18,7 +19,10 @@ const Contact = () => {
   return (
     <section id="contact" className="contact-band" aria-labelledby="contact-title">
       <div className="site-shell contact-inner">
-        <h2 id="contact-title">Porozmawiajmy</h2>
+        <div>
+          <h2 id="contact-title">Porozmawiajmy</h2>
+          <Signature motionEnabled={motionEnabled} />
+        </div>
         <div>
           <p className="contact-description">Chętnie porozmawiam o pracy przy automatyzacji, aplikacjach AI i systemach tradingowych.</p>
           <a className="contact-email" href={`mailto:${email}`}>{email}</a>

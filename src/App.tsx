@@ -85,7 +85,7 @@ function App() {
         <Hero motionEnabled={motionEnabled} onToggleMotion={toggleMotion} />
         <Projects />
         <About />
-        <Contact />
+        <Contact motionEnabled={motionEnabled} />
       </main>
       <Footer />
     </div>
