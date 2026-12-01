@@ -18,8 +18,10 @@
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 83% 112% at 92% 9%, #543923 0%, #352419 29%, #1d1510 57%, transparent 90%);
-  mask-image: linear-gradient(#000 55%, transparent);
+  background:
+    linear-gradient(90deg, #100d0b70, #100d0b12 78%),
+    url("/images/hero-velvet.webp") center / cover no-repeat;
+  mask-image: linear-gradient(#000 45%, #000e 58%, #0009 72%, #0003 87%, transparent);
 }
 
 .opening::after {
@@ -177,7 +179,7 @@
   }
 
   .opening-light {
-    background: radial-gradient(ellipse 140% 91% at 97% 12%, #432e21 0%, #2c2017 30%, transparent 88%);
+    background-position: center, 65% top;
   }
 
   .opening::after {

@@ -37,12 +37,12 @@ function App() {
         duration: 0.45,
         clearProps: "opacity,transform",
       }, "copy")
-      .fromTo(".opening-name span", { y: 40, clipPath: "inset(104% -20% -30%)" }, {
+      .fromTo(".opening-name span", { opacity: 0, y: 24 }, {
         y: 0,
-        clipPath: "inset(-20% -20% -30%)",
+        opacity: 1,
         duration: 0.8,
         stagger: 0.15,
-        clearProps: "transform,clipPath",
+        clearProps: "opacity,transform",
       }, "copy+=0.12")
       .fromTo(".opening-description, .opening-actions, .opening-motion", { y: 12, opacity: 0 }, {
         y: 0,
