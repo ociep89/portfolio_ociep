@@ -1,19 +1,31 @@
-import { ArrowUpRight, Mail } from "lucide-react"
+import { ArrowUpRight, Copy } from "lucide-react"
+import { useState } from "react"
 import { siteData } from "@/data/siteData"
 
 const Contact = () => {
   const { email, github, linkedin } = siteData.contact
+  const [copyStatus, setCopyStatus] = useState("")
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopyStatus("Adres e-mail skopiowany.")
+    } catch {
+      setCopyStatus("Zaznacz adres e-mail powyżej i skopiuj go ręcznie.")
+    }
+  }
 
   return (
     <section id="contact" className="contact-band" aria-labelledby="contact-title">
       <div className="site-shell contact-inner">
-        <h2 id="contact-title">Porozmawiajmy.</h2>
+        <h2 id="contact-title">Porozmawiajmy</h2>
         <div>
-          <p>Chętnie porozmawiam o pracy przy automatyzacji, aplikacjach AI i systemach tradingowych.</p>
+          <p className="contact-description">Chętnie porozmawiam o pracy przy automatyzacji, aplikacjach AI i systemach tradingowych.</p>
+          <a className="contact-email" href={`mailto:${email}`}>{email}</a>
           <div className="contact-actions">
-            <a className="site-action site-action--gold" href={`mailto:${email}`}>
-              <Mail size={17} aria-hidden="true" /> Napisz do mnie
-            </a>
+            <button type="button" className="site-action site-action--gold" onClick={copyEmail}>
+              <Copy size={17} aria-hidden="true" /> Kopiuj e-mail
+            </button>
             <a className="site-action site-action--text" href={github}>
               GitHub <ArrowUpRight size={15} aria-hidden="true" />
             </a>
@@ -21,6 +33,7 @@ const Contact = () => {
               LinkedIn <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
+          <span className="contact-copy-status" role="status">{copyStatus}</span>
         </div>
       </div>
     </section>

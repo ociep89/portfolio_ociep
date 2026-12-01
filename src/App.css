@@ -7,7 +7,7 @@
   position: relative;
   isolation: isolate;
   overflow: clip;
-  min-height: min(55rem, 89svh);
+  min-height: 100svh;
   display: grid;
   align-items: center;
   background: #100d0b;
@@ -50,9 +50,10 @@
 
 .opening-name {
   font-size: clamp(4.65rem, 12vw, 12.5rem);
-  font-weight: 400;
-  line-height: .81;
-  letter-spacing: -.075em;
+  font-family: "Cormorant Garamond", var(--font-display);
+  font-weight: 500;
+  line-height: .9;
+  letter-spacing: -.025em;
 }
 
 .opening-name span {
@@ -61,9 +62,7 @@
 
 .opening-name span + span {
   color: #e3b68c;
-  font-style: italic;
-  margin-inline-start: .2em;
-  padding-inline-end: .12em;
+  margin-inline-start: .06em;
 }
 
 .opening-description {
@@ -145,27 +144,30 @@
 
 .contact-band {
   background:
-    radial-gradient(ellipse at 86% 100%, #38251a 0%, transparent 58%),
+    linear-gradient(100deg, #100d0be8, #100d0bac),
+    url("/images/hero-velvet.webp") 70% 40% / cover no-repeat,
     #17110e;
   border-top: 1px solid #d4a57435;
 }
 
 .contact-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
-  align-items: end;
-  gap: 2rem clamp(2rem, 7vw, 7rem);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
   padding-block: clamp(4rem, 10vw, 8rem);
 }
 
 .contact-inner h2 {
-  font-size: clamp(3.05rem, 6.7vw, 7rem);
+  font-family: "Cormorant Garamond", var(--font-display);
+  font-size: clamp(2.6rem, 5.25vw, 6.15rem);
+  font-weight: 500;
   line-height: .96;
-  letter-spacing: -.055em;
+  letter-spacing: -.025em;
   overflow-wrap: anywhere;
 }
 
-.contact-inner p {
+.contact-description {
   color: #d3c4b5;
   max-width: 33rem;
   margin-bottom: 1.25rem;
@@ -173,11 +175,40 @@
   text-wrap: pretty;
 }
 
-@media (max-width: 767px) {
-  .opening {
-    min-height: min(44rem, 86svh);
-  }
+button.site-action {
+  cursor: pointer;
+}
 
+.contact-email {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 1.15rem;
+  color: #e3b68c;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  overflow-wrap: anywhere;
+}
+
+.contact-email:hover {
+  color: var(--color-cozy-cream);
+}
+
+.contact-copy-status {
+  display: block;
+  min-height: 1.5em;
+  margin-top: .55rem;
+  color: var(--color-cozy-cream);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 1023px) {
+  .contact-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
   .opening-light {
     background-position: center, 65% top;
   }
@@ -202,9 +233,6 @@
     margin: .09em 0 0;
   }
 
-  .contact-inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .site-header {
@@ -274,6 +302,39 @@
   min-height: 2.75rem;
   min-width: 2.75rem;
   color: var(--color-cozy-cream);
+}
+
+button.site-action {
+  cursor: pointer;
+}
+
+.contact-email {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 1.15rem;
+  color: #e3b68c;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  overflow-wrap: anywhere;
+}
+
+.contact-email:hover {
+  color: var(--color-cozy-cream);
+}
+
+.contact-copy-status {
+  display: block;
+  min-height: 1.5em;
+  margin-top: .55rem;
+  color: var(--color-cozy-cream);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 1023px) {
+  .contact-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 767px) {
