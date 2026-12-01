@@ -38,7 +38,7 @@ const FeaturedWork = ({ project }: { project: FeaturedProject }) => {
         <p className="featured-work__description">{project.description}</p>
       </header>
 
-      <figure className="featured-work__figure" data-featured-media={project.id === "golddigger" ? "" : undefined}>
+      <figure className="featured-work__figure">
         <div className="featured-work__bar">
           <span>{caption}</span>
           <div className="featured-work__views" role="group" aria-label={`Kadry projektu ${project.title}`}>

@@ -6,6 +6,8 @@ const Hero = () => (
       <img src="/images/hero-bg.png" alt="" fetchPriority="high" width="1024" height="1024" />
     </div>
 
+    <div className="opening-flare" aria-hidden="true" />
+
     <div className="site-shell opening-inner">
       <div className="opening-copy">
         <p className="opening-intro">Portfolio deweloperskie</p>

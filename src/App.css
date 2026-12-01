@@ -51,6 +51,16 @@
   mask-image: linear-gradient(black, transparent 56%);
 }
 
+.opening-flare {
+  position: absolute;
+  z-index: -1;
+  inset: -24% -8% 0 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at 82% 18%, #d89c575c, #be72301c 34%, transparent 65%);
+  mix-blend-mode: screen;
+}
+
 .opening-inner {
   padding: clamp(8rem, 16svh, 12rem) clamp(0rem, 2.8vw, 3rem) clamp(3.75rem, 9svh, 7rem);
 }
