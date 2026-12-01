@@ -2,11 +2,11 @@ import { SectionWrapper } from "@/components/SectionWrapper"
 import { AnimatedSection } from "@/components/AnimatedSection"
 
 const MILESTONES = [
-  { title: "Grafika Komputerowa", description: "Wykształcenie artystyczne, eye for detail" },
-  { title: "Freelance Designer", description: "UI/UX, identyfikacja wizualna" },
-  { title: "Python & Trading", description: "Wejście w świat algorytmów i rynków" },
-  { title: "AI/ML Engineering", description: "Modele predykcyjne, data pipelines" },
-  { title: "Full Stack Dev", description: "Kompletne systemy end-to-end" },
+  { title: "Grafika komputerowa", description: "Wykształcenie i praca z narzędziami cyfrowymi" },
+  { title: "Programowanie", description: "Python, aplikacje webowe i automatyzacja" },
+  { title: "Trading algorytmiczny", description: "Strategie, analiza danych i systemy tradingowe" },
+  { title: "AI i machine learning", description: "Modele, eksperymenty i przetwarzanie danych" },
+  { title: "Cyberbezpieczeństwo", description: "Nowy obszar nauki i praktycznych projektów" },
 ]
 
 const About = () => {
@@ -16,20 +16,20 @@ const About = () => {
         <AnimatedSection>
           <p className="text-cozy-copper uppercase tracking-wider mb-4 text-sm font-medium">01 / O MNIE</p>
           <h2 className="font-display text-cozy-cream text-4xl md:text-5xl mb-8 leading-tight">
-            Od płótna do pipeline'ów
+            Buduję. Analizuję. Zabezpieczam.
           </h2>
           <div className="space-y-4 text-lg">
             <p className="text-cozy-stone">
-              Szkoła graficzna nauczyła mnie, że dobry design to nie tylko estetyka —
-              to rozwiązywanie problemów. To samo tyczy się kodu.
+              Mam wykształcenie z grafiki komputerowej, ale zawodowo bliżej mi do
+              technologii: programowania, danych i tworzenia użytecznych narzędzi.
             </p>
             <p className="text-cozy-stone">
-              Po latach w świecie wizualnym przeszedłem na drugą stronę: buduję systemy
-              tradingowe oparte na ML, automatyzuję workflow i tworzę narzędzia,
-              które łączą kreatywność z matematyką.
+              Tworzę projekty związane z tradingiem algorytmicznym, AI i automatyzacją.
+              Ostatnio rozwijam też umiejętności w cyberbezpieczeństwie — uczę się,
+              jak wykrywać zagrożenia i lepiej chronić systemy.
             </p>
             <p className="text-cozy-cream font-medium italic">
-              Moja supermoc? Potrafię patrzeć na kod jak na kompozycję wizualną — z harmonią, balansem i dbałością o detale.
+              Lubię rozumieć, jak systemy działają — i gdzie mogą zawieść.
             </p>
           </div>
         </AnimatedSection>

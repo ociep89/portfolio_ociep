@@ -3,10 +3,10 @@ import { useInView } from "@/hooks/useInView"
 import { cn } from "@/lib/utils"
 
 const STATS = [
-  { value: "+$12,450", label: "Całkowity PnL", valueColor: "text-cozy-gold" },
-  { value: "1,247", label: "Trades", valueColor: "text-cozy-cream" },
-  { value: "67.3%", label: "Win Rate", valueColor: "text-cozy-amber" },
-  { value: "99.7%", label: "Uptime", valueColor: "text-cozy-cream" },
+  { value: "USTEC", label: "rynek analizowany przez GoldDigger", valueColor: "text-cozy-gold" },
+  { value: "MT5", label: "integracja tradingowa", valueColor: "text-cozy-cream" },
+  { value: "Linux VPS", label: "środowisko serwerowe", valueColor: "text-cozy-amber" },
+  { value: "PortSwigger · THM", label: "nauka cyberbezpieczeństwa", valueColor: "text-cozy-cream" },
 ]
 
 const Stats = () => {

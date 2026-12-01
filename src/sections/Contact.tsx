@@ -24,9 +24,9 @@ const Contact = () => {
 
         <AnimatedSection delay={2}>
           <p className="text-cozy-stone max-w-xl mx-auto mb-12 text-lg">
-            Jestem otwarty na propozycje w obszarze tradingu algorytmicznego,
-            AI/ML, automatyzacji i full-stack developmentu. Freelance, etat,
-            kolaboracje — rozważę każdą opcję.
+            Interesują mnie projekty związane z automatyzacją, aplikacjami AI,
+            systemami tradingowymi i rozwojem oprogramowania. Cyberbezpieczeństwo
+            to obszar, w którym aktualnie poszerzam wiedzę.
           </p>
         </AnimatedSection>
 
