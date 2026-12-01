@@ -7,11 +7,7 @@ interface HeroProps {
 
 const Hero = ({ motionEnabled, onToggleMotion }: HeroProps) => (
   <section id="hero" className="opening" aria-labelledby="opening-title">
-    <div className="opening-light" aria-hidden="true">
-      <img src="/images/hero-bg.png" alt="" fetchPriority="high" width="1024" height="1024" />
-    </div>
-
-    <div className="opening-flare" aria-hidden="true" />
+    <div className="opening-light" aria-hidden="true" />
 
     <div className="site-shell opening-inner">
       <div className="opening-copy">

@@ -15,50 +15,22 @@
 
 .opening-light {
   position: absolute;
-  z-index: -2;
-  inset: -10% -8% 0 0;
+  z-index: -1;
+  inset: 0;
   pointer-events: none;
-  background: #19110b;
+  background: radial-gradient(ellipse 83% 112% at 92% 9%, #543923 0%, #352419 29%, #1d1510 57%, transparent 90%);
+  mask-image: linear-gradient(#000 55%, transparent);
 }
 
-.opening-light img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 26%;
-  filter: saturate(.85);
-}
-
-.opening::before,
 .opening::after {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0;
   pointer-events: none;
-}
-
-.opening::before {
-  background:
-    linear-gradient(0deg, var(--color-cozy-bg), transparent 34%),
-    linear-gradient(91deg, #0c0a09 0%, #0c0a09eb 28%, #0c0a0975 60%, #100a0440 100%);
-}
-
-.opening::after {
   inset: 5.2rem var(--site-gutter) 0;
   border: 1px solid #e8bb8429;
   border-bottom: 0;
   mask-image: linear-gradient(black, transparent 56%);
-}
-
-.opening-flare {
-  position: absolute;
-  z-index: -1;
-  inset: -24% -8% 0 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(ellipse at 82% 18%, #d89c575c, #be72301c 34%, transparent 65%);
-  mix-blend-mode: screen;
 }
 
 .opening-inner {
@@ -106,6 +78,12 @@
   flex-wrap: wrap;
   gap: .65rem 1.3rem;
   align-items: center;
+}
+
+.opening-actions:focus-within,
+.opening-motion:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .opening-motion {
@@ -199,17 +177,7 @@
   }
 
   .opening-light {
-    inset: 0 -12% 0 0;
-  }
-
-  .opening-light img {
-    object-position: 64% center;
-  }
-
-  .opening::before {
-    background:
-      linear-gradient(0deg, var(--color-cozy-bg), transparent 44%),
-      linear-gradient(100deg, #0c0a09cb, #100a0445);
+    background: radial-gradient(ellipse 140% 91% at 97% 12%, #432e21 0%, #2c2017 30%, transparent 88%);
   }
 
   .opening::after {

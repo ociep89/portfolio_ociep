@@ -24,45 +24,33 @@ function App() {
     if (!motionEnabled) return
 
     gsap.timeline({ defaults: { ease: "power3.out" } })
-      .fromTo(".opening-light img", { scale: 1.18, filter: "saturate(.85) brightness(.6)" }, {
-        scale: 1,
-        filter: "saturate(.85) brightness(1)",
-        duration: 1.75,
-        clearProps: "transform,filter",
-      }, 0)
-      .fromTo(".opening-flare", { xPercent: -58, opacity: 0 }, {
-        keyframes: [
-          { xPercent: -14, opacity: 0.9, duration: 0.62, ease: "power2.out" },
-          { xPercent: 28, opacity: 0, duration: 0.92, ease: "power2.inOut" },
-        ],
-      }, 0)
-      .fromTo(".opening-name span", { y: 58, clipPath: "inset(104% -20% -30%)" }, {
+      .fromTo(".opening-light", { opacity: 0 }, {
+        opacity: 1,
+        duration: 2.2,
+        ease: "sine.inOut",
+        clearProps: "opacity",
+      })
+      .addLabel("copy")
+      .fromTo(".opening-intro", { opacity: 0, y: 8 }, {
+        opacity: 1,
+        y: 0,
+        duration: 0.45,
+        clearProps: "opacity,transform",
+      }, "copy")
+      .fromTo(".opening-name span", { y: 40, clipPath: "inset(104% -20% -30%)" }, {
         y: 0,
         clipPath: "inset(-20% -20% -30%)",
-        duration: 1.05,
-        stagger: 0.17,
+        duration: 0.8,
+        stagger: 0.15,
         clearProps: "transform,clipPath",
-      }, 0.14)
-      .from(".opening-description, .opening-actions", {
-        y: 15,
-        opacity: 0.4,
-        duration: 0.55,
-        stagger: 0.09,
+      }, "copy+=0.12")
+      .fromTo(".opening-description, .opening-actions, .opening-motion", { y: 12, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
+        duration: 0.5,
+        stagger: 0.1,
         clearProps: "transform,opacity",
-      }, 0.6)
-
-    gsap.to(".opening-light", {
-      yPercent: 26,
-      scale: 1.1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#hero",
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-      },
-    })
-
+      }, "copy+=0.6")
     for (const screen of gsap.utils.toArray<HTMLElement>(".featured-work__screen", main.current)) {
       gsap.fromTo(screen, {
         opacity: 0.56,
