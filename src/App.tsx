@@ -1,32 +1,69 @@
+import { useRef } from "react"
+import { useGSAP } from "@gsap/react"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Navigation } from "@/components/Navigation"
 import { Footer } from "@/components/Footer"
 import { Hero } from "@/sections/Hero"
-import { About } from "@/sections/About"
-import { Skills } from "@/sections/Skills"
 import { Projects } from "@/sections/Projects"
-import { Stats } from "@/sections/Stats"
+import { About } from "@/sections/About"
 import { Contact } from "@/sections/Contact"
+import "./App.css"
+
+gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 function App() {
+  const main = useRef<HTMLElement>(null)
+
+  useGSAP(() => {
+    const motion = gsap.matchMedia()
+
+    motion.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
+      gsap.to(".opening-light", {
+        yPercent: 20,
+        scale: 1.08,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      })
+
+      gsap.fromTo("[data-featured-media]", { y: 54, scale: 0.96 }, {
+        y: 0,
+        scale: 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#golddigger .featured-work__heading",
+          start: "bottom 98%",
+          end: "bottom 42%",
+          scrub: true,
+        },
+      })
+    })
+
+    return () => motion.revert()
+  }, { scope: main })
+
   return (
-    <div className="min-h-screen bg-cozy-bg text-cozy-cream font-body">
-      <a 
-        href="#main-content" 
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-cozy-gold focus:text-cozy-bg focus:font-bold rounded transition-colors"
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-cozy-gold focus:text-cozy-bg focus:font-bold rounded"
       >
-        Skip to content
+        Przejdź do treści
       </a>
       <Navigation />
-      <main id="main-content">
+      <main id="main-content" ref={main} tabIndex={-1}>
         <Hero />
-        <About />
-        <Skills />
         <Projects />
-        <Stats />
+        <About />
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
   )
 }
 

@@ -114,3 +114,26 @@
 .stat-delay-2 { animation-delay: 0.2s; opacity: 0; }
 .stat-delay-3 { animation-delay: 0.3s; opacity: 0; }
 .stat-delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+:root {
+  --site-gutter: clamp(1.25rem, 3.9vw, 3rem);
+  scroll-padding-top: 4.25rem;
+}
+
+@media (max-width: 767px) {
+  :root {
+    scroll-padding-top: 3.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

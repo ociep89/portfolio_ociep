@@ -1,14 +1,30 @@
 // Site configuration data
+type ProjectView = {
+  label: string;
+  description: string;
+  origin?: string;
+  scale?: number;
+};
+
+type ProjectShowcase = {
+  category: string;
+  caption: string;
+  dimensions: [width: number, height: number];
+  steps: string[];
+  views: ProjectView[];
+};
+
 type Project = {
+  id: string;
   title: string;
   description: string;
-  stats?: { value: string; label: string }[];
   tech: string[];
   github?: string;
   live?: string;
-  icon: string;
-  image: string;
-};
+} & (
+  | { image: string; showcase: ProjectShowcase }
+  | { image?: never; showcase?: never }
+);
 
 export const siteData = {
   seo: {
@@ -21,60 +37,70 @@ export const siteData = {
   },
   projects: [
     {
-      title: "GoldDigger — system tradingowy MT5",
+      id: "golddigger",
+      title: "GoldDigger",
       description:
-        "Rozwijany system w Pythonie i MQL5 do analizy USTEC. Łączy scoring rynku, filtry SMC, komponent ML, zarządzanie ryzykiem i integrację MT5 przez osobny bridge. Zrzut pokazuje rzeczywisty panel Tkinter w trybie podglądu na danych historycznych, bez połączenia z MT5. Proste GUI ułatwia szybką edycję i poprawki — to wersja robocza, nie finalna.",
+        "Buduję system, który ocenia rynek USTEC, sprawdza warunki ryzyka i przekazuje decyzję do logiki bota zintegrowanego z MetaTrader 5.",
       tech: ["Python", "MQL5", "MT5", "Tkinter", "FastAPI", "Scikit-learn", "Linux VPS"],
-      icon: "Bot",
       image: "/images/project-golddigger.png",
+      showcase: {
+        category: "System tradingowy MT5",
+        caption: "Rzeczywisty panel Tkinter · wersja robocza na danych historycznych",
+        dimensions: [1397, 898],
+        steps: ["Dane rynku", "Scoring i filtry", "Logika decyzji"],
+        views: [
+          { label: "Panel", description: "Widok łączy cenę, wykres, scoring, filtry i stan konta. Zrzut pochodzi z podglądu offline." },
+          { label: "Scoring", description: "Scoring łączy sygnały techniczne i SMC z modelem Gradient Boosting. Model korzysta z ponad 60 cech i jest trenowany w trybie walk-forward.", origin: "18% 14%", scale: 2.2 },
+          { label: "Filtry", description: "Przed decyzją system uwzględnia próg scoringu i aktywne filtry rynku. Osobny moduł odpowiada za zarządzanie ryzykiem.", origin: "98% 43%", scale: 2.15 },
+        ],
+      },
     },
     {
-      title: "Scoring engine dla NASDAQ",
+      id: "jarvis",
+      title: "Jarvis OS",
       description:
-        "Silnik oceny rynku USTEC łączy sygnały techniczne i SMC z predykcją Gradient Boosting, a wynik przekazuje do logiki decyzji bota. Model korzysta z ponad 60 cech i ma proces walk-forward, który pozwala ponownie trenować go na nowych danych rynkowych.",
-      tech: ["Python", "Scoring system", "Feature engineering", "Gradient Boosting", "NASDAQ / USTEC"],
-      icon: "BrainCircuit",
-      image: "",
-    },
-    {
-      title: "Jarvis OS — lokalny asystent AI",
-      description:
-        "Aplikacja desktopowa łącząca interfejs React z backendem Rust/Tauri. Rozwijam w niej agenta z narzędziami, terminalem WSL, pamięcią SQLite z wyszukiwaniem FTS5 oraz integracją notatek z Obsidianem; pracuję też nad obsługą głosu po polsku.",
+        "Rozwijam desktopowego asystenta z terminalem WSL, pamięcią SQLite z wyszukiwaniem FTS5 i dostępem do notatek w Obsidianie. Pracuję też nad obsługą głosu po polsku.",
       tech: ["Rust", "Tauri", "React", "TypeScript", "SQLite", "WSL"],
-      icon: "Monitor",
       image: "/images/project-jarvis.png",
+      showcase: {
+        category: "Lokalny asystent AI",
+        caption: "Rzeczywisty ekran konsoli desktopowej",
+        dimensions: [1253, 739],
+        steps: ["Polecenie w konsoli", "Narzędzie agenta", "Wynik w terminalu"],
+        views: [
+          { label: "Konsola", description: "Polskojęzyczny interfejs skupia rozmowę i wykonane działania w jednej sesji tekstowej." },
+          { label: "Przykłady zadań", description: "Gotowe przykłady pokazują, o co można poprosić asystenta. Wybrany przykład trafia do wiersza poleceń.", origin: "0% 6%", scale: 2.45 },
+          { label: "Wiersz poleceń", description: "Tutaj użytkownik wpisuje własne polecenie. Agent może dobrać narzędzie, np. odczytać pliki, i przedstawić wynik w sesji.", origin: "3% 100%", scale: 2.65 },
+        ],
+      },
     },
     {
+      id: "gmail-obsidian",
       title: "Gmail → Obsidian Bridge",
       description:
         "Automatyzacja pobiera wybrane wiadomości przez IMAP, porządkuje je z pomocą Gemini, deduplikuje i zapisuje jako notatki Markdown z frontmatter oraz odnośnikami w vaultcie Obsidian.",
       tech: ["Python", "Gmail IMAP", "Gemini API", "Markdown", "Obsidian"],
-      icon: "Mail",
-      image: "",
     },
     {
+      id: "print-on-demand",
       title: "AI workflow dla PoD",
       description:
         "Pipeline eksperymentalny łączący generowanie projektów przez ComfyUI z integracjami Printful, Etsy i Pinterest. Materiały, briefy i procesy są organizowane w Obsidianie.",
       tech: ["Python", "ComfyUI", "Printful API", "Selenium", "n8n", "Obsidian"],
-      icon: "Workflow",
-      image: "",
     },
     {
+      id: "free-claude-code",
       title: "Free Claude Code — brama do modeli AI",
       description:
         "Rozwijany lokalny proxy API zgodny z formatami Anthropic i OpenAI. Kieruje żądania do skonfigurowanych dostawców modeli, obsługuje ponawianie prób, awaryjne przełączanie modeli i circuit breaker.",
       tech: ["Python", "FastAPI", "LLM API", "Model fallback", "Circuit breaker"],
-      icon: "Workflow",
-      image: "",
     },
     {
+      id: "cybersecurity",
       title: "Cyberbezpieczeństwo — laboratoria i nauka",
       description:
         "Buduję podstawy bezpieczeństwa aplikacji webowych i sieci. Ćwiczę na laboratoriach PortSwigger i TryHackMe oraz porządkuję notatki z HTTP, kontroli dostępu, MITRE ATT&CK i podstaw analizy logów.",
       tech: ["PortSwigger", "TryHackMe", "Web security", "Networking", "MITRE ATT&CK", "Splunk"],
-      icon: "Shield",
-      image: "",
     },
   ] as Project[],
   contact: {
@@ -83,4 +109,6 @@ export const siteData = {
     linkedin: "https://www.linkedin.com/in/jakub-ociepa-9b43a12aa/",
   },
 };
+
+export type { Project };
 
